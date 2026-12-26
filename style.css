@@ -1,0 +1,418 @@
+/* WATER TRACKER - DAY 18 PROFESSIONAL DESIGN */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: #173b56;
+    background:
+        radial-gradient(circle at top left, #d5f3ff, transparent 40%),
+        linear-gradient(135deg, #eaf8ff, #f5faff);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.dashboard > header,
+.dashboard > footer {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+header {
+    padding: 15px;
+}
+
+header h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #078bd1, #005b9f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+    margin: 8px 0 18px;
+}
+
+#themeToggle {
+    background: #173b56;
+    margin-top: 8px;
+}
+
+.goal-card,
+.main-card,
+.history-card {
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+    border-radius: 24px;
+    background: white;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 10px 30px rgba(0,80,130,0.10);
+    transition: background 0.3s ease, color 0.3s ease,
+                transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.goal-card:hover,
+.main-card:hover,
+.history-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(0,80,130,0.16);
+}
+
+.goal-card {
+    min-height: 300px;
+    background: linear-gradient(135deg, #078bd1, #004e89);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.goal-card p {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.goal-card h2 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.goal-card span {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.main-card {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(145deg, #ffffff, #f1faff);
+}
+
+.main-card > h2 {
+    color: #16466b;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.water-total h1 {
+    color: #078bd1;
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.water-total p {
+    color: #64748b;
+}
+
+.progress-container {
+    width: 100%;
+    height: 20px;
+    background: #dceef7;
+    border-radius: 30px;
+    margin: 25px 0 15px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00c6e8, #0077c8);
+    border-radius: 30px;
+    transition: width 0.5s ease;
+}
+
+#percentage {
+    color: #078bd1;
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+#remaining {
+    color: #64748b;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+button {
+    background: #078bd1;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,100,160,0.15);
+}
+
+button:hover {
+    background: #005b9f;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button.reset {
+    background: #64748b;
+}
+
+button.reset:hover {
+    background: #475569;
+}
+
+input {
+    width: 190px;
+    padding: 13px;
+    border: 1px solid #b8d9e9;
+    border-radius: 12px;
+    background: #f8fcff;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:focus {
+    border-color: #078bd1;
+    box-shadow: 0 0 0 3px rgba(7,139,209,0.12);
+}
+
+.history-card {
+    text-align: center;
+}
+
+.history-card h2 {
+    color: #087eaa;
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+#historyList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#historyList > div {
+    background: linear-gradient(110deg, #edf9ff, #f8fcff);
+    padding: 15px;
+    border-radius: 14px;
+    border-left: 5px solid #078bd1;
+}
+
+#historyList p {
+    color: #24516a;
+    margin-bottom: 10px;
+}
+
+#historyList button {
+    margin: 5px;
+    padding: 9px 18px;
+    font-size: 14px;
+}
+
+#weekly-report,
+#monthlyReport {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+#weekly-total,
+#weekly-average,
+.monthly-card h3 {
+    color: #087da8;
+    margin-top: 15px;
+}
+
+.reminder-card p {
+    margin: 15px 0;
+}
+
+#reminderStatus {
+    color: #0789b5;
+    font-weight: bold;
+}
+
+footer {
+    color: #648096;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 15px;
+}
+
+/* =================================
+   DAY 18 - DARK MODE
+================================= */
+
+body.dark-mode {
+    color: #e2e8f0;
+    background: linear-gradient(135deg, #0f172a, #172b43);
+}
+
+body.dark-mode header p,
+body.dark-mode footer {
+    color: #b8c7d9;
+}
+
+body.dark-mode .goal-card {
+    background: linear-gradient(135deg, #075985, #082f49);
+}
+
+body.dark-mode .main-card,
+body.dark-mode .history-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+body.dark-mode .main-card > h2,
+body.dark-mode .history-card h2,
+body.dark-mode .history-card h3 {
+    color: #7dd3fc;
+}
+
+body.dark-mode .water-total h1,
+body.dark-mode #percentage {
+    color: #38bdf8;
+}
+
+body.dark-mode .water-total p,
+body.dark-mode #remaining,
+body.dark-mode .history-card > p {
+    color: #cbd5e1;
+}
+
+body.dark-mode #historyList > div {
+    background: #26374b;
+    border-left-color: #38bdf8;
+}
+
+body.dark-mode #historyList p {
+    color: #e2e8f0;
+}
+
+body.dark-mode input {
+    background: #26374b;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+body.dark-mode input::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark-mode .progress-container {
+    background: #334155;
+}
+
+body.dark-mode #reminderStatus {
+    color: #7dd3fc;
+}
+
+body.dark-mode #themeToggle {
+    background: #fbbf24;
+    color: #172033;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dashboard > header,
+    .dashboard > footer {
+        grid-column: 1;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .goal-card,
+    .main-card {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .dashboard {
+        gap: 18px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .goal-card,
+    .main-card,
+    .history-card {
+        padding: 22px 15px;
+        border-radius: 16px;
+        min-height: auto;
+    }
+
+    .goal-card h2 {
+        font-size: 30px;
+    }
+
+    .water-total h1 {
+        font-size: 36px;
+    }
+
+    .main-card > h2 {
+        font-size: 22px;
+    }
+
+    button {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    #customAmount,
+    #goalInput {
+        width: 100%;
+        max-width: 220px;
+    }
+}

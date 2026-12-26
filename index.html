@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Tracker Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+
+        <header>
+            <h1>💧 Water Tracker</h1>
+            <p>Your Daily Hydration Dashboard</p>
+            <button id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </header>
+
+        <div class="goal-card">
+            <p>DAILY WATER GOAL</p>
+            <h2 id="goalDisplay">2000 ml</h2>
+            <input type="number" id="goalInput" placeholder="Enter new goal (ml)" min="1">
+            <button onclick="updateGoal()">Update Goal</button>
+            <span>Stay hydrated, stay healthy!</span>
+        </div>
+
+        <div class="main-card">
+            <h2>Today's Progress</h2>
+            <div class="water-total">
+                <h1 id="total">0 ml</h1>
+                <p>Water Consumed Today</p>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <h3 id="percentage">0% Completed</h3>
+            <p id="remaining">Remaining: 2000 ml</p>
+
+            <div class="buttons">
+                <button onclick="addWater(250)">+250 ml</button>
+                <button onclick="addWater(500)">+500 ml</button>
+                <button onclick="resetWater()" class="reset">Reset</button>
+                <input type="number" id="customAmount" placeholder="Enter ml" min="1">
+                <button onclick="addCustomWater()">Add Water</button>
+            </div>
+        </div>
+
+        <div class="history-card">
+            <h2>Water Intake History</h2>
+            <div id="historyList">
+                <p>No water intake recorded yet.</p>
+            </div>
+        </div>
+
+        <div class="history-card">
+            <h2>📊 Weekly Water Intake Report</h2>
+            <p>Last 7 Days Water Consumption</p>
+            <div id="weekly-report">
+                <p>Weekly report will appear here.</p>
+            </div>
+            <h3 id="weekly-total">Weekly Total: 0 ml</h3>
+            <h3 id="weekly-average">Daily Average: 0 ml</h3>
+        </div>
+
+        <div class="history-card monthly-card">
+            <h2>📊 Monthly Water Intake Report</h2>
+            <p>Monthly Water Consumption</p>
+            <div id="monthlyReport">Monthly report will appear here.</div>
+            <h3 id="monthlyTotal">Monthly Total: 0 ml</h3>
+            <h3 id="monthlyAverage">Daily Average: 0 ml</h3>
+        </div>
+
+        <div class="history-card reminder-card">
+            <h2>⏰ Water Reminder</h2>
+            <p>Stay hydrated! Drink water regularly.</p>
+            <button onclick="startReminder()">Start Reminder</button>
+            <button onclick="stopReminder()" class="reset">Stop Reminder</button>
+            <p id="reminderStatus">Reminder is stopped.</p>
+        </div>
+
+        <footer>
+            <p>Drink Water 💧 Stay Healthy!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
